@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>无锡飞马水城行程规划</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 纯CSS动画实现 -->
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- 配置Tailwind自定义颜色和字体 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4A6FA5',
+                        secondary: '#E9B824',
+                        accent: '#B3C8CF',
+                        neutral: '#F5F5F5',
+                        dark: '#333333'
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans SC', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .btn-big {
+                @apply py-6 px-8 text-2xl font-bold rounded-xl transition-all duration-300 ease-in-out;
+            }
+            .text-large {
+                @apply text-2xl md:text-3xl font-medium;
+            }
+            .text-xl {
+                @apply text-3xl md:text-4xl font-bold;
+            }
+            .shadow-soft {
+                @apply shadow-md hover:shadow-lg;
+            }
+            .bg-gradient-soft {
+                @apply bg-gradient-to-r from-primary/90 to-primary;
+            }
+            .animate-fade-in-up {
+                @apply opacity-0 transform translate-y-5;
+                animation: fadeInUp 0.8s ease-out forwards;
+            }
+        }
+    </style>
+    
+    <style>
+        /* 基础样式 */
+        body {
+            font-size: 18px;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        
+        /* 平滑滚动效果 */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* 按钮点击效果 */
+        .btn-big:active {
+            transform: scale(0.98);
+        }
+        
+        /* 响应式字体大小调整 */
+        @media (max-width: 640px) {
+            body {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-dark">
+    <!-- 页面容器 -->
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        
+        <!-- 页面标题 -->
+        <header 
+            class="text-center mb-12 animate-fade-in-up"
+            style="animation-delay: 0.1s"
+        >
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 text-primary">无锡飞马水城行程规划</h1>
+            <div class="flex justify-center items-center gap-2 text-large">
+                <span class="material-icons text-secondary text-3xl">star</span>
+                <span>用户评分 4.7</span>
+            </div>
+        </motion.header>
+        
+        <!-- 目的地信息卡片 -->
+        <section 
+            class="bg-neutral rounded-2xl p-6 mb-10 shadow-soft animate-fade-in-up"
+            style="animation-delay: 0.2s"
+        >
+            <div class="flex items-start gap-4 mb-4">
+                <span class="material-icons text-primary text-4xl mt-1">location_on</span>
+                <div>
+                    <h2 class="text-xl mb-2">飞马水城旅游度假区</h2>
+                    <p class="text-large">江苏省无锡市新桥镇南环路888号桃园山庄</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap gap-4 mt-6">
+                <div class="bg-white rounded-xl p-4 flex-1 min-w-[200px] shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <span class="material-icons text-secondary text-3xl">schedule</span>
+                        <span class="text-large">全天开放</span>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-4 flex-1 min-w-[200px] shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <span class="material-icons text-secondary text-3xl">info</span>
+                        <span class="text-large">别名：海澜飞马水城</span>
+                    </div>
+                </div>
+            </div>
+        </motion.section>
+        
+        <!-- 天气信息卡片 -->
+        <section 
+            class="bg-accent/30 rounded-2xl p-6 mb-10 shadow-soft animate-fade-in-up"
+            style="animation-delay: 0.3s"
+        >
+            <h2 class="text-xl mb-6 flex items-center gap-3">
+                <span class="material-icons text-primary text-4xl">wb_cloudy</span>
+                近期天气情况
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white rounded-xl p-4 shadow-sm">
+                    <p class="text-large font-bold mb-2">11月5日 (周二)</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-3xl">晴转多云</span>
+                        <span class="text-3xl">14°C - 22°C</span>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-4 shadow-sm">
+                    <p class="text-large font-bold mb-2">11月6日 (周三)</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-3xl">小雨</span>
+                        <span class="text-3xl">17°C - 22°C</span>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="text-large mt-4 bg-secondary/20 p-3 rounded-lg">
+                <span class="font-bold">推荐出行日：11月5日</span>（天气晴朗，温度适宜）
+            </p>
+        </motion.section>
+        
+        <!-- 交通方式选择 -->
+        <section 
+            class="mb-10 animate-fade-in-up"
+            style="animation-delay: 0.4s"
+        >
+            <h2 class="text-xl mb-6 text-center">选择交通方式</h2>
+            
+            <div class="flex flex-col gap-6">
+                <button 
+                    id="taxiBtn" 
+                    class="btn-big bg-gradient-soft text-white flex items-center justify-center gap-4 shadow-soft hover:scale-105"
+                >
+                    <span class="material-icons text-4xl">local_taxi</span>
+                    <span>打车前往</span>
+                </button>
+                
+                <button 
+                    id="busBtn" 
+                    class="btn-big bg-white border-4 border-primary text-primary flex items-center justify-center gap-4 shadow-soft hover:scale-105 hover:bg-blue-50"
+                >
+                    <span class="material-icons text-4xl">directions_bus</span>
+                    <span>公交出行</span>
+                </motion.button>
+            </div>
+        </motion.section>
+        
+        <!-- 路线展示 -->
+        <section 
+            class="mb-10 animate-fade-in-up"
+            style="animation-delay: 0.5s"
+        >
+            <h2 class="text-xl mb-6 text-center">推荐路线</h2>
+            
+            <div id="routeContainer" class="space-y-4">
+                <!-- 路线1：无锡市区 → 飞马水城 -->
+                <div 
+                    class="bg-white rounded-2xl p-6 border-2 border-primary shadow-soft cursor-pointer hover:bg-gray-50 active:scale-99"
+                    onclick="openRoute('无锡市区', '飞马水城旅游度假区')"
+                >
+                    <div class="flex items-center gap-4 mb-3">
+                        <span class="material-icons text-secondary text-3xl">directions</span>
+                        <span class="text-xl font-bold">无锡市区 → 飞马水城</span>
+                    </div>
+                    <p class="text-large ml-12">全程约40分钟 | 距离约35公里</p>
+                </div>
+                
+                <!-- 路线2：无锡东站 → 飞马水城 -->
+                <div 
+                    class="bg-white rounded-2xl p-6 border-2 border-primary shadow-soft cursor-pointer hover:bg-gray-50 active:scale-99"
+                    onclick="openRoute('无锡东站', '飞马水城旅游度假区')"
+                >
+                    <div class="flex items-center gap-4 mb-3">
+                        <span class="material-icons text-secondary text-3xl">directions</span>
+                        <span class="text-xl font-bold">无锡东站 → 飞马水城</span>
+                    </div>
+                    <p class="text-large ml-12">全程约50分钟 | 距离约40公里</p>
+                </div>
+                
+                <!-- 路线3：无锡站 → 飞马水城 -->
+                <div 
+                    class="bg-white rounded-2xl p-6 border-2 border-primary shadow-soft cursor-pointer hover:bg-gray-50 active:scale-99"
+                    onclick="openRoute('无锡站', '飞马水城旅游度假区')"
+                >
+                    <div class="flex items-center gap-4 mb-3">
+                        <span class="material-icons text-secondary text-3xl">directions</span>
+                        <span class="text-xl font-bold">无锡站 → 飞马水城</span>
+                    </div>
+                    <p class="text-large ml-12">全程约45分钟 | 距离约38公里</p>
+                </motion.div>
+            </div>
+        </motion.section>
+        
+        <!-- 景点信息 -->
+        <section 
+            class="mb-10 animate-fade-in-up"
+            style="animation-delay: 0.6s"
+        >
+            <h2 class="text-xl mb-6 text-center">景点推荐</h2>
+            
+            <div class="grid grid-cols-1 gap-4">
+                <div class="bg-neutral rounded-2xl p-5 shadow-soft">
+                    <h3 class="text-xl font-bold mb-2 text-primary">马文化博物馆</h3>
+                    <p class="text-large mb-2">开放时间：9:00-21:00（周一至周五）</p>
+                    <p class="text-large">9:00-22:00（周六、日及法定节假日）</p>
+                </div>
+                
+                <div class="bg-neutral rounded-2xl p-5 shadow-soft">
+                    <h3 class="text-xl font-bold mb-2 text-primary">贡多拉观光</h3>
+                    <p class="text-large">开放时间：9:00-22:00（周一至周日及法定节假日）</p>
+                </div>
+                
+                <div class="bg-neutral rounded-2xl p-5 shadow-soft">
+                    <h3 class="text-xl font-bold mb-2 text-primary">马术表演</h3>
+                    <p class="text-large mb-2">演出时间：20:00-20:55（每周六）</p>
+                    <p class="text-large">检票时间：19:30-19:55（每周六）</p>
+                </div>
+            </div>
+        </motion.section>
+        
+        <!-- 联系和帮助 -->
+        <section 
+            class="mb-10 animate-fade-in-up"
+            style="animation-delay: 0.7s"
+        >
+            <div class="bg-accent/30 rounded-2xl p-6 text-center shadow-soft">
+                <h2 class="text-xl mb-4">需要帮助？</h2>
+                <button 
+                    class="btn-big bg-white text-primary border-2 border-primary shadow-soft flex items-center justify-center gap-3 mx-auto hover:bg-blue-50 hover:scale-105 active:scale-98"
+                    onclick="showAlert('请拨打景区电话：0510-12345678')"
+                >
+                    <span class="material-icons text-4xl">phone</span>
+                    <span>联系景区</span>
+                </motion.button>
+            </div>
+        </motion.section>
+        
+        <!-- 页脚 -->
+        <footer class="text-center text-large pt-6 border-t-2 border-gray-200">
+            <p>© 2024 无锡飞马水城行程规划</p>
+            <p class="mt-2">祝您旅途愉快！</p>
+        </footer>
+    </div>
+    
+    <!-- JavaScript -->
+    <script>
+        // 打开高德地图路线
+        function openRoute(start, end) {
+            const startEncoded = encodeURIComponent(start);
+            const endEncoded = encodeURIComponent(end);
+            const url = `https://uri.amap.com/navigation?from=${startEncoded}&to=${endEncoded}&mode=car&policy=1`;
+            window.open(url, '_blank');
+        }
+        
+        // 交通方式按钮事件
+        document.getElementById('taxiBtn').addEventListener('click', function() {
+            showAlert('已为您选择打车方式，点击下方路线可查看详细信息');
+        });
+        
+        document.getElementById('busBtn').addEventListener('click', function() {
+            showAlert('已为您选择公交方式，点击下方路线可查看详细信息');
+        });
+        
+        // 显示友好的提示信息
+        function showAlert(message) {
+            // 创建一个自定义的提示框
+            const alertBox = document.createElement('div');
+            alertBox.className = 'fixed inset-0 bg-black/50 flex items-center justify-center z-50';
+            alertBox.innerHTML = `
+                <div class="bg-white rounded-2xl p-8 max-w-md mx-4">
+                    <p class="text-xl mb-6 text-center">${message}</p>
+                    <button id="alertClose" class="btn-big bg-primary text-white w-full">确定</button>
+                </div>
+            `;
+            
+            document.body.appendChild(alertBox);
+            
+            // 添加动画效果
+            alertBox.querySelector('div').style.animation = 'fadeIn 0.3s ease-out';
+            
+            // 关闭按钮事件
+            document.getElementById('alertClose').addEventListener('click', function() {
+                alertBox.remove();
+            });
+        }
+        
+        // 为按钮添加触摸反馈（适合移动设备）
+        const buttons = document.querySelectorAll('button');
+        buttons.forEach(button => {
+            button.addEventListener('touchstart', function() {
+                this.style.transform = 'scale(0.98)';
+            });
+            button.addEventListener('touchend', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+    
+    <style>
+        /* 动画定义 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 640px) {
+            .btn-big {
+                padding: 40px 20px;
+                font-size: 24px;
+            }
+            
+            .text-xl {
+                font-size: 28px;
+            }
+            
+            .text-large {
+                font-size: 20px;
+            }
+            
+            .material-icons {
+                font-size: 36px !important;
+            }
+        }
+    </style>
+</body>
+</html>
